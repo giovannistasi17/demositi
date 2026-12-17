@@ -6,3 +6,14 @@
 .map-frame{width:100%;min-width:0}.detail>*,.map-card,.map-section,.inquiry-section>*,.contact-layout>*,.split>*{min-width:0}.cookie-actions [data-cookie-reject]{background:var(--brown);color:white;border-color:var(--brown)}.cookie-actions [data-cookie-reject]:hover{background:#5b4435;color:white;border-color:#5b4435}@media(max-width:850px){.detail,.inquiry-section,.contact-layout,.split{grid-template-columns:minmax(0,1fr)}}
 
 .cookie-close{position:absolute;right:14px;top:10px;border:0;background:transparent;color:inherit;font-size:25px;line-height:1;cursor:pointer;padding:7px}.cookie-banner .cookie-actions [data-cookie-accept],.cookie-banner .cookie-actions [data-cookie-reject],.privacy-dialog .cookie-actions [data-cookie-accept],.privacy-dialog .cookie-actions [data-cookie-reject]{background:var(--brown);color:white;border-color:var(--brown)}.cookie-banner .cookie-close:focus-visible{outline:2px solid currentColor}.cookie-banner{position:fixed}
+
+/* Property management — contact page only */
+.contact-sidebar{min-width:0}
+.property-management{margin-top:32px;padding:clamp(20px,3vw,30px);background:var(--cream);border:1px solid #e4dad2;border-top:2px solid var(--accent)}
+.property-management .eyebrow{margin-bottom:10px}
+.property-management h2{font-size:clamp(25px,2.4vw,32px);letter-spacing:-.02em;margin:0 0 12px}
+.property-management p{font-size:14px;line-height:1.65;margin:0 0 18px}
+.property-management .button{gap:10px;max-width:100%;padding:11px 20px;letter-spacing:.11em}
+.property-management .property-management-note{font-size:11px;margin:12px 0 0}
+.property-management-note a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:850px){.property-management{margin-top:25px}}

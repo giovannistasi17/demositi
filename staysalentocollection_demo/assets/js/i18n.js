@@ -1,6 +1,12 @@
 (() => {
 'use strict';
 const dictionary={
+  "La tua struttura, in buone mani.": "Your property, in good hands.",
+  "Hai una proprietà in Salento? Affidaci la gestione della tua struttura ricettiva. Raccontaci il tuo progetto e scopri come possiamo valorizzarlo insieme.": "Do you own a property in Salento? Entrust us with managing your holiday accommodation. Tell us about your project and discover how we can enhance it together.",
+  "PARLIAMONE": "LET’S TALK",
+  "Contatto via email ·": "Contact by email ·",
+  "Per le richieste di property management ricevute via email, trattiamo i dati di contatto e le informazioni sulla struttura che scegli di comunicarci, per rispondere e valutare una possibile collaborazione (art. 6, par. 1, lett. b GDPR, ove applicabile, oppure lett. f per la gestione delle richieste di referenti aziendali). Non inviare documenti o dati di terzi non necessari.": "For property management enquiries received by email, we process the contact details and property information you choose to share in order to respond and assess a possible collaboration (Article 6(1)(b) GDPR, where applicable, or Article 6(1)(f) for handling enquiries from business representatives). Do not send unnecessary documents or third-party personal data.",
+
 
   "Informativa ai sensi dell’art. 13 GDPR e dell’art. 122 del Codice Privacy. Aggiornamento: 17 dicembre 2026.": "Privacy notice under Article 13 GDPR and Article 122 of the Italian Privacy Code. Updated 17 December 2026.",
   "Bozza per verifica del titolare: non pubblicare prima di confermare i dati societari, i fornitori e i tempi di conservazione.": "Draft for controller review: do not publish until company details, providers and retention periods are confirmed.",
