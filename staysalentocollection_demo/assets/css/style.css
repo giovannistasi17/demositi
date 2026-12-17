@@ -19,7 +19,7 @@
 @media(max-width:850px){.property-management{margin-top:25px}}
 
 
-/* BEGIN SSC GEOMETRIA V3.3 — selective editorial geometry */
+/* BEGIN SSC GEOMETRIA V3.4 — selective editorial geometry */
 :root{
   --stone:#ede5de;
   --stone-light:#f5f0eb;
@@ -54,13 +54,7 @@ main{overflow-x:clip;background:var(--paper)}
 }
 .split.flip figure img{aspect-ratio:4/4.7}
 .split>div{min-width:0}
-/* Collection: a single shared plane, not six offset picture frames. */
-.collection-preview>.cards,#content>.cards{position:relative;isolation:isolate}
-.collection-preview>.cards::before,#content>.cards::before{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  top:24px;bottom:-24px;left:50%;right:calc(-1 * var(--editorial-gutter));
-  background:var(--stone-light);
-}
+/* Collection: clean white background, without decorative planes. */
 .cards{gap:clamp(28px,3.5vw,48px) clamp(18px,2.4vw,32px)}
 .property-card{min-width:0;background:var(--paper)}
 .card-cover{border:0;outline-offset:3px}
@@ -77,7 +71,6 @@ footer{background:var(--cream)}
   .split figure{width:100%}
   .split figure img,.split.flip figure img{aspect-ratio:4/3;max-height:450px}
   .split.flip figure{order:0}
-  .collection-preview>.cards::before,#content>.cards::before{left:60%}
   .detail aside{border-bottom:0}
 }
 @media(max-width:520px){
@@ -85,8 +78,7 @@ footer{background:var(--cream)}
   .hero-content{padding-inline:20px}
   .hero h1{font-size:clamp(38px,10vw,52px)}
   .split{padding-block:58px;gap:56px}
-  .collection-preview>.cards::before,#content>.cards::before{display:none}
   .card-copy{padding:16px 2px 6px}
   .gallery-preview{gap:8px}
 }
-/* END SSC GEOMETRIA V3.3 */
+/* END SSC GEOMETRIA V3.4 */
