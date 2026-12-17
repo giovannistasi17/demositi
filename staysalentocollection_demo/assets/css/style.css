@@ -83,42 +83,32 @@ footer{background:var(--cream)}
 }
 /* END SSC GEOMETRIA V3.4 */
 
-/* BEGIN SSC CONTACT EDITORIAL V3.6 */
-/* Source collage is 1000 x 357. Crop only photographic pixels, not its brown backing. */
-.split.flip figure.contact-collage{
-  --contact-frame:clamp(8px,1vw,15px);
-  display:grid;
-  grid-template-columns:repeat(12,minmax(0,1fr));
-  grid-template-rows:auto;
-  align-items:start;
-  width:100%;margin:0;min-width:0;isolation:isolate;
+/* BEGIN SSC CONTACT EDITORIAL V3.7 */
+/* Mirror the HELLO figure: same outer dimensions, same border and same
+   geometric plane. Only the internal crop differs, because the source is a collage. */
+.split.flip figure.contact-sea .contact-sea-frame{
+  display:block;position:relative;width:100%;height:auto;
+  aspect-ratio:4/4.7;max-height:610px;
+  border:var(--editorial-frame) solid var(--paper);
+  background:var(--paper);overflow:hidden;
 }
-.split.flip figure.contact-collage::before{
-  left:25%;right:calc(-1 * var(--editorial-gutter));width:auto;
-  top:0;bottom:0;background:var(--stone);
+.split.flip figure.contact-sea .contact-sea-window{
+  position:absolute;inset:0;display:block;overflow:hidden;
+  container-type:size;
 }
-.contact-collage-photo{
-  grid-row:1;min-width:0;padding:var(--contact-frame);
-  background:var(--paper);position:relative;box-sizing:border-box;
+/* The sea occupies x=396..684, y=2..290 of the 1000x357 collage.
+   Cover the portrait (or mobile landscape) using only that square. */
+.split.flip figure.contact-sea .contact-sea-window img{
+  position:absolute;display:block;
+  width:max(347.222222%,347.222222cqh);height:auto;
+  max-width:none;max-height:none;aspect-ratio:auto;
+  left:50%;top:50%;transform:translate(-54%,-40.896359%);
+  border:0;padding:0;margin:0;object-fit:initial;
 }
-.contact-collage-main{grid-column:4/-1;z-index:1;align-self:start}
-.contact-collage-detail{grid-column:1/6;z-index:2;align-self:end;margin-bottom:clamp(12px,2.4vw,36px)}
-.contact-collage-window{position:relative;display:block;overflow:hidden;background:var(--paper);padding:0;margin:0;line-height:0}
-/* Sea rectangle: x=396..684, y=2..290. Lemons: x=2..364, y=2..230. */
-.contact-collage-main .contact-collage-window{aspect-ratio:288/288}
-.contact-collage-detail .contact-collage-window{aspect-ratio:362/228}
-.split.flip figure.contact-collage .contact-collage-window img{
-  position:absolute;display:block;max-width:none;max-height:none;min-width:0;
-  height:auto;aspect-ratio:auto;object-fit:initial;border:0;padding:0;margin:0;
-  transform:none;
+.split.flip figure.contact-sea .contact-sea-window img[src$="placeholder.svg"]{
+  width:100%;height:100%;left:0;top:0;transform:none;object-fit:cover;
 }
-.split.flip figure.contact-collage .contact-collage-main img{width:347.222222%;left:-137.5%;top:-0.694444%}
-.split.flip figure.contact-collage .contact-collage-detail img{width:276.243094%;left:-0.552486%;top:-0.877193%}
-.split.flip figure.contact-collage img[src$="placeholder.svg"]{width:100%;height:100%;left:0;top:0;object-fit:cover}
-@media(max-width:850px){.split.flip figure.contact-collage{--contact-frame:10px}}
-@media(max-width:520px){
-  .split.flip figure.contact-collage{--contact-frame:8px}
-  .contact-collage-main{grid-column:3/-1}
-  .contact-collage-detail{grid-column:1/6;margin-bottom:14px}
+@media(max-width:850px){
+  .split.flip figure.contact-sea .contact-sea-frame{aspect-ratio:4/3;max-height:450px}
 }
-/* END SSC CONTACT EDITORIAL V3.6 */
+/* END SSC CONTACT EDITORIAL V3.7 */
