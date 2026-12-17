@@ -17,3 +17,135 @@
 .property-management .property-management-note{font-size:11px;margin:12px 0 0}
 .property-management-note a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:850px){.property-management{margin-top:25px}}
+
+
+/* BEGIN SSC GEOMETRIA V3.2 — editorial architecture */
+:root{
+  --stone:#ede5de;
+  --stone-light:#f5f0eb;
+  --stone-line:#d8c8bc;
+  --frame:#fff;
+  --frame-size:clamp(10px,1.35vw,22px);
+  --geo-pad:clamp(24px,5vw,82px);
+}
+/* The split is a hard edge, not a gradient fade. The white frame bridges it. */
+main{overflow-x:clip;background:var(--paper)}
+.header{border-bottom:1px solid var(--stone-line)}
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);
+  grid-template-areas:'photo copy';
+  align-items:center;
+  justify-items:stretch;
+  gap:clamp(30px,5vw,92px);
+  text-align:left;
+  min-height:0;
+  padding:clamp(64px,9vw,150px) max(6vw,calc((100vw - 1380px)/2)) clamp(80px,8vw,130px);
+  background:linear-gradient(90deg,var(--stone) 0 46%,var(--paper) 46% 100%);
+  color:var(--ink);
+}
+.hero.home-hero{min-height:clamp(520px,72vh,850px)}
+.hero::after{display:none}
+.hero .hero-media{
+  position:relative;inset:auto;z-index:0;grid-area:photo;
+  min-width:0;width:100%;height:auto;aspect-ratio:5/4;
+  border:var(--frame-size) solid var(--frame);
+  background:var(--frame);overflow:hidden;
+}
+.home-hero .hero-media{aspect-ratio:4/4.7;max-height:680px}
+.hero .hero-media img{width:100%;height:100%;object-fit:cover}
+.hero .hero-content{grid-area:copy;position:relative;z-index:1;min-width:0;max-width:none;padding:0;text-align:left}
+.hero h1{font-size:clamp(42px,5.7vw,92px);overflow-wrap:break-word;letter-spacing:-.045em;margin-bottom:20px}
+.hero-content p{color:var(--muted);max-width:440px;margin:20px 0 28px}
+.hero .rule{margin:24px 0}
+.hero .button.light{color:var(--brown);border-color:var(--brown)}
+.hero .button.light:hover{background:var(--brown);color:white}
+.hero .down{bottom:22px;border:1px solid var(--brown);color:var(--brown);border-radius:0;background:var(--paper)}
+.hero .down:hover{background:var(--brown);color:white}
+/* Alternating editorial blocks. Wide background planes meet the framed image. */
+.split,.inquiry-section,.contact-layout,.detail{position:relative;isolation:isolate}
+.split::before,.inquiry-section::before,.contact-layout::before,.detail::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  left:calc((100% - 100vw)/2);right:60%;top:6%;bottom:6%;background:var(--stone);
+}
+.split.flip::before,.contact-layout::before{left:60%;right:calc((100% - 100vw)/2);top:6%;bottom:6%}
+.split{padding-block:clamp(68px,9vw,135px);gap:clamp(35px,8vw,115px)}
+.split figure{border:var(--frame-size) solid var(--frame);background:var(--frame);margin:0;position:relative}
+.split figure img{max-height:680px;aspect-ratio:4/4.8}
+.split.flip figure img{aspect-ratio:4/3}
+.split>div{padding-block:24px}
+/* Collection: the photographs and their labels are distinct geometric planes. */
+.collection-preview{padding-bottom:clamp(64px,8vw,120px)}
+.cards{gap:clamp(28px,4vw,60px) clamp(20px,3vw,42px)}
+.property-card{position:relative;isolation:isolate;padding:0 0 12px}
+.property-card::before{content:'';position:absolute;z-index:-1;inset:10% 12% 0 -7%;background:var(--stone)}
+.property-card:nth-child(even)::before{inset:10% -7% 0 12%}
+.card-cover{border:clamp(8px,1vw,15px) solid var(--frame);aspect-ratio:4/3;outline:none}
+.card-cover:focus-visible{outline:2px solid #a76a43;outline-offset:3px}
+.cover-text{left:15px;right:15px;bottom:15px}
+.card-copy{margin:0 0 0 9%;padding:18px 16px 8px;background:var(--paper)}
+.card-copy p{margin-bottom:8px}
+.filters{border-bottom:1px solid var(--stone-line);padding-bottom:20px}
+/* Wide photographic quote: an inset rectangle, not a full-bleed banner. */
+.quote{border:clamp(18px,4vw,62px) solid transparent;background:linear-gradient(90deg,var(--stone) 0 50%,var(--paper) 50% 100%) border-box;min-height:clamp(320px,40vw,530px)}
+.quote .hero-media{inset:-8% 0;}
+.quote::after{background:#1b1715a1;border:var(--frame-size) solid var(--frame)}
+.quote>div:last-child{position:relative}
+/* Detail and inquiry: framed gallery and a quiet, solid reading surface. */
+.detail::before{right:69%;top:0;bottom:0;background:var(--stone-light)}
+.detail aside{border-right:0;background:var(--paper);padding:clamp(18px,2.4vw,34px);border-left:2px solid var(--stone-line)}
+.detail article{min-width:0}
+.gallery-preview{gap:clamp(8px,1.2vw,16px);background:var(--stone);padding:clamp(10px,1.6vw,22px)}
+.gallery-item{border:clamp(4px,.65vw,9px) solid var(--frame);background:var(--frame)}
+.map-card{border:0;background:var(--stone-light);padding:clamp(14px,2.2vw,26px)}
+.map-frame{border:8px solid var(--frame)}
+.inquiry-section::before{right:65%;top:5%;bottom:5%}
+.inquiry-section>div>img{border:var(--frame-size) solid var(--frame);max-height:390px;aspect-ratio:5/3}
+.inquiry-section>div{padding:clamp(8px,1vw,16px) 0}
+.inquiry-section .inquiry,.contact-layout .inquiry{background:var(--paper);padding:clamp(18px,3vw,42px);border:1px solid var(--stone-line)}
+.contact-sidebar{background:var(--paper);padding:clamp(18px,2.6vw,36px)}
+.property-management{background:linear-gradient(90deg,var(--stone) 0 26%,var(--stone-light) 26% 100%);border:0;border-left:3px solid var(--brown);padding:clamp(18px,2.5vw,32px)}
+.property-management h2{overflow-wrap:break-word}
+.legal-page{border-top:5px solid var(--stone-line)}
+footer{background:linear-gradient(90deg,var(--stone) 0 34%,var(--stone-light) 34% 100%);border-top:1px solid var(--stone-line)}
+.footer-inner>.brand{background:var(--paper);padding:12px;width:min(100%,287px)}
+.privacy-launch{border-radius:0}
+/* Smaller screens keep the hard split and the frame, with less empty space. */
+@media(max-width:850px){
+  .hero,.hero.home-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'photo' 'copy';min-height:0;padding:48px 6% 82px;gap:26px;background:linear-gradient(90deg,var(--stone) 0 68%,var(--paper) 68% 100%)}
+  .hero .hero-media{width:88%;max-height:420px;aspect-ratio:5/3;justify-self:start;transform:none!important}
+  .home-hero .hero-media{aspect-ratio:4/4;max-height:500px}
+  .hero .hero-content{width:90%;justify-self:end;background:var(--paper);padding:24px 18px 10px}
+  .hero h1{font-size:clamp(38px,7vw,64px)}
+  .split,.inquiry-section,.contact-layout,.detail{gap:24px}
+  .split{padding-block:60px}
+  .split::before,.inquiry-section::before{right:28%;top:3%;bottom:20%}
+  .split.flip::before,.contact-layout::before{left:28%;top:3%;bottom:12%}
+  .split figure{width:90%}
+  .split.flip figure{justify-self:end}
+  .split>div,.inquiry-section>div{background:var(--paper);padding:20px}
+  .detail::before{right:27%;bottom:0;top:0}
+  .detail>article{background:var(--paper);padding:20px}
+  .detail aside{border-bottom:0}
+  .quote{border-width:20px;min-height:350px}
+}
+@media(max-width:520px){
+  .hero,.hero.home-hero{padding:30px 6% 70px;gap:16px}
+  .hero .hero-media{width:96%;aspect-ratio:4/3}
+  .home-hero .hero-media{aspect-ratio:4/4.6}
+  .hero .hero-content{width:94%;padding:18px 14px 8px}
+  .hero h1{font-size:clamp(35px,9vw,49px)}
+  .split figure{width:96%}
+  .split>div,.inquiry-section>div,.detail>article{padding:16px}
+  .property-card::before{inset:10% 9% 0 -4%}
+  .property-card:nth-child(even)::before{inset:10% -4% 0 9%}
+  .card-copy{margin-left:7%;padding:14px 12px 8px}
+  .map-card{padding:10px}.map-frame{border-width:5px}
+  .quote{border-width:12px}
+  .quote>div:last-child{padding:35px 20px}
+  .contact-sidebar{padding:16px}
+  .inquiry-section .inquiry,.contact-layout .inquiry{padding:16px}
+  footer{background:linear-gradient(90deg,var(--stone) 0 23%,var(--stone-light) 23% 100%)}
+}
+@media(prefers-reduced-motion:reduce){.hero .hero-media{transform:none!important}}
+/* END SSC GEOMETRIA V3.2 */
